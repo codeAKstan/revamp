@@ -55,14 +55,12 @@ export async function generateResume(data: any) {
 
     User Data:
     ${JSON.stringify(data, null, 2)}
-
-    Please use a professional tone, add impactful action verbs, and quantify achievements if possible. Ensure the tone matches the target role: ${data.personalInfo?.targetRole || 'Professional'}.
   `;
 
   const response = await openai.chat.completions.create({
     model: "gpt-4o",
     messages: [
-      { role: "system", content: "You are a world-class professional resume architect. You specialize in making resumes pass through ATS filters and catch recruiter attention. Always return structured JSON only." },
+      { role: "system", content: "You are a world-class professional resume architect. Always return structured JSON." },
       { role: "user", content: prompt }
     ],
     response_format: { type: "json_object" }
@@ -74,38 +72,15 @@ export async function generateResume(data: any) {
 export async function revampResume(text: string, targetRole: string, improvementGoals: string) {
   const openai = getOpenAIClient();
   const prompt = `
-    Improve the following resume text based on the target role and improvement goals.
-    Target Role: ${targetRole}
-    Improvement Goals: ${improvementGoals}
-
-    Original Resume Text:
-    ${text}
-
-    Return the improved resume in the exact same structured JSON format as specified below:
-    {
-      "personalInfo": {
-        "fullName": "...",
-        "email": "...",
-        "phone": "...",
-        "location": "...",
-        "targetRole": "${targetRole}"
-      },
-      "summary": "...",
-      "experience": [...],
-      "education": [...],
-      "skills": [...],
-      "projects": [...],
-      "score": number (0-100),
-      "suggestions": [
-        { "type": "Impact High" | "ATS Optimization" | "Quick Improvement", "title": "...", "description": "...", "suggestedChange": "..." }
-      ]
-    }
+    Improve the following resume text based on the target role: ${targetRole} and goals: ${improvementGoals}.
+    Original Text: ${text}
+    Return the improved resume in the structured JSON format as described previously.
   `;
 
   const response = await openai.chat.completions.create({
     model: "gpt-4o",
     messages: [
-      { role: "system", content: "You are a world-class professional resume architect. You specialize in making resumes pass through ATS filters and catch recruiter attention. Always return structured JSON only." },
+      { role: "system", content: "You are a world-class professional resume architect. Always return structured JSON." },
       { role: "user", content: prompt }
     ],
     response_format: { type: "json_object" }

@@ -21,15 +21,7 @@ export default function ResumePreview() {
       try {
         const res = await fetch(`/api/resumes/${id}`);
         if (!res.ok) {
-          // Fallback if direct ID route not yet implemented
-          const allRes = await fetch('/api/resumes');
-          const data = await allRes.json();
-          const found = data.find((r: any) => r.id === id);
-          if (found) {
-            setResume(found);
-          } else {
-            throw new Error("Resume not found");
-          }
+          throw new Error("Resume not found");
         } else {
           setResume(await res.json());
         }
@@ -56,7 +48,6 @@ export default function ResumePreview() {
     <div className="flex flex-col min-h-screen bg-surface">
       <TopNavBar />
       <main className="pt-16 min-h-screen flex flex-col md:flex-row bg-surface-container-low">
-        {/* Left Panel: High-Fidelity Resume Preview */}
         <section className="flex-1 p-6 md:p-12 overflow-y-auto max-h-[calc(100vh-64px)] scrollbar-hide">
           <div className="max-w-4xl mx-auto">
             <div className="flex justify-between items-end mb-8">
@@ -76,7 +67,6 @@ export default function ResumePreview() {
               </div>
             </div>
 
-            {/* Paper-on-Glass Resume Container */}
             <div className="bg-white shadow-2xl rounded-sm aspect-[1/1.414] w-full p-12 relative overflow-hidden ring-1 ring-slate-200 text-slate-900">
               <header className="mb-10">
                 <h2 className="font-headline text-4xl font-extrabold text-on-surface mb-2">{resume.fullName?.toUpperCase()}</h2>
@@ -128,7 +118,6 @@ export default function ResumePreview() {
           </div>
         </section>
 
-        {/* Right Panel: AI Suggestions & Improvements */}
         <aside className="w-full md:w-[420px] bg-surface-container-lowest shadow-2xl z-10 flex flex-col text-slate-900">
           <div className="p-8 border-b border-surface-container-low">
             <div className="flex items-center gap-3 mb-4">
@@ -163,7 +152,6 @@ export default function ResumePreview() {
               </div>
             ))}
           </div>
-          {/* Footer Action */}
           <div className="p-6 bg-surface-container-low">
             <button className="w-full py-3 bg-inverse-surface text-inverse-on-surface font-bold rounded-xl flex items-center justify-center gap-2 hover:opacity-90 transition-opacity cursor-pointer">
               <span className="material-symbols-outlined text-[20px]">auto_fix_high</span>

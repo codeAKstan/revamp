@@ -74,7 +74,48 @@ export async function revampResume(text: string, targetRole: string, improvement
   const prompt = `
     Improve the following resume text based on the target role: ${targetRole} and goals: ${improvementGoals}.
     Original Text: ${text}
-    Return the improved resume in the structured JSON format as described previously.
+    Return the improved resume in a structured JSON format with the following structure:
+    {
+      "personalInfo": {
+        "fullName": "...",
+        "email": "...",
+        "phone": "...",
+        "location": "...",
+        "targetRole": "..."
+      },
+      "summary": "...",
+      "experience": [
+        {
+          "jobTitle": "...",
+          "companyName": "...",
+          "location": "...",
+          "startDate": "...",
+          "endDate": "...",
+          "isCurrent": boolean,
+          "description": "..."
+        }
+      ],
+      "education": [
+        {
+          "school": "...",
+          "degree": "...",
+          "fieldOfStudy": "...",
+          "startDate": "...",
+          "endDate": "...",
+          "description": "..."
+        }
+      ],
+      "skills": [
+        { "name": "...", "level": "..." }
+      ],
+      "projects": [
+        { "title": "...", "description": "...", "link": "..." }
+      ],
+      "score": number (0-100),
+      "suggestions": [
+        { "type": "Impact High" | "ATS Optimization" | "Quick Improvement", "title": "...", "description": "...", "suggestedChange": "..." }
+      ]
+    }
   `;
 
   const response = await openai.chat.completions.create({
